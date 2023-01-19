@@ -57,10 +57,10 @@ export class AppService {
     });
   }
 
-  sendTransferencia(nome: number, nomeDestino: number, valor: number): Observable<any>{
+  sendTransferencia(codigo: number, codigoDestino: number, valor: number): Observable<any>{
     return this.http.post(`${this.url}/transferencia`, {
-      "CodigoCorrentistaOrigem": nome,
-      "CodigoCorrentistaDestino": nomeDestino,
+      "CodigoCorrentistaOrigem": codigo,
+      "CodigoCorrentistaDestino": codigoDestino,
       "Valor": valor}
     );
   }

@@ -21,6 +21,7 @@ export class TransferenciaComponent implements OnInit {
       codigoDestino,
       valor
     );
+    console.log(codigoOrigem, codigoDestino, valor)
   }
 
 }
