@@ -26,11 +26,9 @@ export class LoginService {
         let count = 0;
         res.map((data: any)=> {
           if (data.NomeCorrentista === usuario && data.Email === senha){
-            console.log(data.NomeCorrentista)
             this.app.setCodigo(data.CodigoCorrentista)
             this.loginToken(usuario, senha);
             localStorage.setItem('dados', usuario + ' ' + ' ' + senha);
-            // localStorage.setItem('access_token', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNjc0Mzk3ODExfQ.K_l2b8lRzuXKKlQ4P6UaB03afS-5y-4M833WBES6rGM');
             count++
             result = this.route.navigate(['/layout/home']);
           }
@@ -43,22 +41,20 @@ export class LoginService {
     return result;
   }
 
-  loginToken(usuario: any, senha: any): Observable<boolean> {
-    console.log(usuario)
+  loginToken(usuario: any, senha: any): Observable<any> {
     return this.http
       .post<{token: string}>(`${this.url}/login`, { usuario: usuario , senha: senha})
       .pipe(
         map((result: { token: string; }) => {
-          console.log(usuario)
           localStorage.setItem('access_token', result.token);
-          return true;
+          return this.route.navigate(['/layout/home']);
         }
       )
     )
   }
 
   public get loggedIn(): boolean {
-    return localStorage.getItem('dados') !== null;
+    return localStorage.getItem('access_token') !== null;
   }
 
   logout(): void{

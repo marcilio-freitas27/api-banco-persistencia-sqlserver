@@ -22,7 +22,6 @@ export class AppService {
 
   getCorrentistas(): Observable<any>{
     let token = localStorage.getItem('access_token')!;
-    // let token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNjc0Mzk3ODExfQ.K_l2b8lRzuXKKlQ4P6UaB03afS-5y-4M833WBES6rGM';
     const headers = {
       'content-type': 'application/json',
       'x-access-token': token

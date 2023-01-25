@@ -33,11 +33,11 @@ export class LoginComponent implements OnInit {
 
   logar(): void{
     this.codigo = this.app.getCodigo();
-    this.loginService.login(this.usuario, this.senha)
+    this.loginService.loginToken(this.usuario, this.senha)
     .pipe()
     .subscribe({
         next: () => {
-          this.route.navigate(['/layout']);
+          this.route.navigate(['/layout/home']);
         },
       }
     );

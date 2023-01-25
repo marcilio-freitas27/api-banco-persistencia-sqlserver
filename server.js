@@ -11,9 +11,9 @@ app.use(cors());
 
 app.get('/', routes)
 
-app.get('/login', routes)
+app.post('/login', routes)
 
-app.get('/correntista', routes)
+app.get('/correntista',verify, routes)
 
 app.get('/movimentacao',routes)
 
