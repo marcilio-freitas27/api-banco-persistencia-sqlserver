@@ -9,11 +9,12 @@ import { HomeComponent } from './home/home.component';
 import { SaqueComponent } from './operacoes/saque/saque.component';
 import { CorrentistaComponent } from './cadastros/correntista/correntista.component';
 import { LayoutComponent } from './layout/layout/layout.component';
+import { AuthGuard } from './auth/auth.guard';
 
 const routes: Routes = [
-  { path: 'login', component: LoginComponent },
+  { path: 'login', component: LoginComponent},
   { path: '', redirectTo: '/login', pathMatch:'full' },
-  { path: 'layout', component: LayoutComponent,
+  { path: 'layout', component: LayoutComponent, canActivate: [AuthGuard],
     children: [
       { path: 'home', component: HomeComponent },
       { path: 'deposito', component: DepositoComponent },

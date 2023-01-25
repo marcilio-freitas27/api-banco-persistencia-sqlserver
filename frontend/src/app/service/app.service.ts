@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { map, Observable } from 'rxjs';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -21,7 +21,16 @@ export class AppService {
   }
 
   getCorrentistas(): Observable<any>{
-    return this.http.get<any>(`${this.url}/correntista`);
+    let token = localStorage.getItem('access_token')!;
+    // let token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNjc0Mzk3ODExfQ.K_l2b8lRzuXKKlQ4P6UaB03afS-5y-4M833WBES6rGM';
+    const headers = {
+      'content-type': 'application/json',
+      'x-access-token': token
+    }
+
+    return this.http.get<any>(`${this.url}/correntista`,{
+      'headers': new HttpHeaders(headers)
+    });
   }
 
   getCorrentistasId(id: any): Observable<any>{

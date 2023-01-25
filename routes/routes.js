@@ -1,7 +1,20 @@
 const express = require('express')
 const app = express()
 const conn = require('../database/connection')
-const cors = require('cors');
+require("dotenv-safe").config();
+const jwt = require("jsonwebtoken");
+let nomeUsuario = '';
+let senhaUsuario = '';
+
+const getData = () =>{
+  conn.connect().then((pool) => {
+    const queryStr = 'SELECT * FROM correntistas'
+    pool.query(queryStr).then((rows) => {
+      nomeUsuario = rows.recordset[0]['NomeCorrentista'];
+      senhaUsuario = rows.recordset[0]['Email'];
+    })
+})
+}
 
 app.get('/', (req,res) => {
     try{
@@ -12,6 +25,16 @@ app.get('/', (req,res) => {
       res.status(404).send(`Falha ao conectar. ${e.message}`);
     }
   })
+
+  app.post("/login", (req, res, next) => {
+    if(req.body.usuario === "Bill Gates" && req.body.senha === "borabill@email.com"){
+      const id = 1;
+      const token = jwt.sign({id}, process.env.SECRET);
+      return res.send({ auth: true, token: token });
+    }
+
+    res.status(500).json({ message: "Login inválido!" });
+  });
   
   app.get('/correntista', (req, res) => {
     conn.connect().then((pool) => {
@@ -86,10 +109,10 @@ app.get('/', (req,res) => {
     })
   })
 
-   app.post('/transferencia/:codigoOrigem/:codigoDestino/:valor', (req, res) => {
-    const codigoOrigem = req.params.codigoOrigem;
-    const codigoDestino = req.params.codigoDestino;
-    const valor =  req.params.valor;
+   app.post('/transferencia', (req, res) => {
+    const codigoOrigem = req.body.codigoOrigem;
+    const codigoDestino = req.body.codigoDestino;
+    const valor =  req.body.valor;
     conn.connect().then((pool) => {
       pool.request()
         .input('CodigoCorrentistaOrigem', codigoOrigem)

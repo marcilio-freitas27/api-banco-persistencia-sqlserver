@@ -3,11 +3,15 @@ const app = express()
 const port = 5000
 const cors = require('cors');
 const routes = require('./routes/routes');
+const verify = require('./functions/verifyJWT');
 
 app.use(express.json());
 app.use(cors());
+// app.use(verify);
 
 app.get('/', routes)
+
+app.get('/login', routes)
 
 app.get('/correntista', routes)
 

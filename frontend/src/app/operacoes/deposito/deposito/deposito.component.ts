@@ -1,4 +1,4 @@
-import { AppService } from './../../../app.service';
+import { AppService } from '../../../service/app.service';
 import { Component, OnInit } from '@angular/core';
 
 @Component({

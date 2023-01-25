@@ -1,4 +1,4 @@
-<!-- 
+<!--
   <div class="my-5 container border bg-danger">
     <div class="m-3">
       <h1 class="text-white">Login</h1>
@@ -27,9 +27,9 @@
 
     <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/sign-in/">
 
-    
 
-    
+
+
 
 <!-- <link href="../assets/dist/css/bootstrap.min.css" rel="stylesheet"> -->
 
@@ -86,12 +86,12 @@
       }
     </style>
 
-    
+
     <!-- Custom styles for this template -->
     <!-- <link href="sign-in.css" rel="stylesheet"> -->
   </head>
   <body class="text-center">
-    
+
 <main class="form-signin w-100 m-auto my-5 py-5 container border bg-danger">
   <form>
     <img
@@ -105,18 +105,18 @@
     <h1 class="h3 mb-3 fw-normal">Login</h1>
 
     <div class="form-floating m-3">
-      <input type="text" class="form-control" id="usuario" placeholder="Ex.: Fulano de Tal" #usuario>
+      <input type="text" class="form-control" id="usuario" name="usuario" placeholder="Ex.: Fulano de Tal" [(ngModel)]="usuario">
       <label for="usuario">Usuário</label>
     </div>
     <div class="form-floating m-3">
-      <input type="password" class="form-control" id="senha" placeholder="Ex.: 12345" #senha>
+      <input type="password" class="form-control" id="senha" name="senha" placeholder="Ex.: 12345" [(ngModel)]="senha">
       <label for="senha">Senha</label>
     </div>
 
     <div class="checkbox mb-3">
-      
+
     </div>
-    <button (click)="logar(usuario.value, senha.value)" class="w-50 btn btn-primary" type="submit">Entrar</button>
+    <button (click)="logar()" class="w-50 btn btn-primary" type="submit">Entrar</button>
     <p class="mt-5 mb-3 text-muted">&nbsp;</p>
   </form>
 </main>

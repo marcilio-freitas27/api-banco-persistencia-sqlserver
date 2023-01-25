@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoginService } from '../service/login.service';
-import { AppService } from '../app.service';
+import { AppService } from '../service/app.service';
 
 @Component({
   selector: 'app-login',
@@ -31,8 +31,15 @@ export class LoginComponent implements OnInit {
     }
   }
 
-  logar(usuario: any, senha:any): void{
+  logar(): void{
     this.codigo = this.app.getCodigo();
-    this.loginService.login(usuario, senha)
+    this.loginService.login(this.usuario, this.senha)
+    .pipe()
+    .subscribe({
+        next: () => {
+          this.route.navigate(['/layout']);
+        },
+      }
+    );
   }
 }
