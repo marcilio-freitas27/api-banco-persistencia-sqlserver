@@ -18,34 +18,13 @@ export class LoginService {
     this.url = 'http://localhost:5000';
   }
 
-  login(usuario: any, senha:any): Observable<any>{
-    let result: any;
-    this.http.get(`${this.url}/correntista`).subscribe(
-      {
-      next: (res: any) => {
-        let count = 0;
-        res.map((data: any)=> {
-          if (data.NomeCorrentista === usuario && data.Email === senha){
-            this.app.setCodigo(data.CodigoCorrentista)
-            this.loginToken(usuario, senha);
-            localStorage.setItem('dados', usuario + ' ' + ' ' + senha);
-            count++
-            result = this.route.navigate(['/layout/home']);
-          }
-        });
-        if(count === 0){
-          result =  window.alert('Usuario ou senha incorretos.')
-        }
-      }
-    })
-    return result;
-  }
-
   loginToken(usuario: any, senha: any): Observable<any> {
     return this.http
-      .post<{token: string}>(`${this.url}/login`, { usuario: usuario , senha: senha})
+      .post<{token: string, codigo: number}>(`${this.url}/login`, { usuario: usuario , senha: senha})
       .pipe(
-        map((result: { token: string; }) => {
+        map((result: { token: string, codigo: number }) => {
+          console.log(result);
+          this.app.setCodigo(result.codigo);
           localStorage.setItem('access_token', result.token);
           return this.route.navigate(['/layout/home']);
         }

@@ -3,19 +3,7 @@ const app = express();
 const conn = require("../database/connection");
 require("dotenv-safe").config();
 const jwt = require("jsonwebtoken");
-// let nomeUsuario = "";
-// let senhaUsuario = "";
 
-const getData = (usuario, senha) => {
-  conn.connect().then((pool) => {
-    const queryStr = `SELECT * FROM correntistas WHERE NomeCorrentista = '${usuario}' AND Email = '${senha}'`;
-    pool.query(queryStr).then((rows) => {
-      if (rows.recordset.length > 0) {
-        res.send(rows.recordset[0]);
-      }
-    });
-  });
-};
 
 app.get("/", (req, res) => {
   try {
@@ -28,13 +16,19 @@ app.get("/", (req, res) => {
 });
 
 app.post("/login", (req, res) => {
-  if (getData(res, req.body.usuario, req.body.senha)) {
-    const id = req.body.senha;
-    const token = jwt.sign({ id }, process.env.SECRET);
-    res.send({ auth: true, token: token });
-  } else {
-    res.status(500).json({ message: "Login inválido!" });
-  }
+  conn.connect().then((pool) => {
+    const queryStr = `SELECT CodigoCorrentista, NomeCorrentista, Email FROM correntistas WHERE NomeCorrentista = '${req.body.usuario}' AND Email = '${req.body.senha}'`;
+    pool.query(queryStr).then((rows) => {
+      if (rows.recordset.length > 0) {
+        const id = rows.recordset[0]['CodigoCorrentista'];
+        const email = rows.recordset[0]['Email'];
+        const token = jwt.sign({ id, email }, process.env.SECRET);
+        res.send({ auth: true, token: token , codigo: id });
+      } else {
+        res.status(500).json({ message: "Login inválido!" });
+      }  
+    });
+  });
 });
 
 app.get("/correntista", (req, res) => {
